@@ -47,7 +47,7 @@ jobs:
           push: true
           tags: ${{ inputs.DOCKERHUB_USERNAME }}/${{ inputs.dockerimage }}:${{ github.run_id }}
 
-      - name: buid and publish image main
+      - name: buid and publish image branches
         if: ${{ github.ref_name != 'main' }}
         uses: docker/build-push-action@v7
         with:
