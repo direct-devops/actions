@@ -45,11 +45,11 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ github.event.inputs.DOCKERHUB_USERNAME }}/${{ github.event.inputs.dockerimage }}:${{ github.run_id }}
+          tags: ${{ inputs.DOCKERHUB_USERNAME }}/${{ inputs.dockerimage }}:${{ github.run_id }}
 
       - name: buid and publish image main
         if: ${{ github.ref_name != 'main' }}
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ github.event.inputs.DOCKERHUB_USERNAME }}/${{ github.event.inputs.dockerimage }}-snapshot:${{ github.run_number }}
+          tags: ${{ inputs.DOCKERHUB_USERNAME }}/${{ inputs.dockerimage }}-snapshot:${{ github.run_number }}
