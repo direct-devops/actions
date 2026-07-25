@@ -1,0 +1,27 @@
+name: resuseful maven build
+description: maven build
+inputs:
+  java_version:
+    description: java_version
+    required: true
+    default: "21"
+  maven_command:
+    description: maven command like clean, install , package
+    default: "clean install"
+runs:
+  # For more on composite actions, see:
+  # https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
+  using: composite
+  steps:
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '${{ inputs.java_version }}'
+        distribution: 'temurin' # Alternatives: zulu, corretto, microsoft
+        cache: 'maven'
+    - name: run maven command
+      shell: bash
+      run: |
+        echo "maven build started"
+        mvn ${{ inputs.maven_command }}
+  
